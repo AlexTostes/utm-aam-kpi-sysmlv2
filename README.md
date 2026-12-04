@@ -1,5 +1,7 @@
 # Computable Capacity and Predictability Indicators for UTM and AAM in SysML v2
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24811729.svg)](https://doi.org/10.5281/zenodo.24811729)
+
 Model, code and data for the paper *"Computable Capacity and Predictability Indicators for UTM and AAM: A SysML v2
 Model Anchored in the FAA Concepts of Operations"* (A. S. M. Tostes, D. R. Pleffken and C. S. Cerqueira; submitted
 to *IEEE Access*).
@@ -73,7 +75,7 @@ the paper.
 
 ## Versions
 
-- **v2.0.0** (2026-12-03): the repository now covers only the four KPIs of the paper, which derives them itself
+- **v2.0.0** (2026-12-03, https://doi.org/10.5281/zenodo.24811729): the repository now covers only the four KPIs of the paper, which derives them itself
   from the ICAO framework. The 30-candidate catalog of earlier releases is removed; the domain models are renamed
   `UTM_Performance` and `AAM_Performance`, and the core `KPI_Core`. E1 is computed for the four KPIs. The synthetic
   data and results are unchanged.

@@ -12,6 +12,7 @@ authors:
   - family-names: Cerqueira
     given-names: Christopher Shneider
     affiliation: "Instituto Tecnológico de Aeronáutica (ITA)"
+doi: "10.5281/zenodo.24811729"
 repository-code: "https://github.com/AlexTostes/utm-aam-kpi-sysmlv2"
 license: [MIT, CC-BY-4.0]
 version: "2.0.0"
