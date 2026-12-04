@@ -1,14 +1,12 @@
 """Experiment E1 as a query over the SysML v2 model.
 
-Catalog (KPI_UTM.sysml, KPI_AAM.sysml): every KPI calc def owns KPIInput attributes annotated with
-@DataSource (source class, ConOps reference) and @KPIInputRole (principal or supporting).
-Focused models (UTM_Selected, AAM_Selected): the KPI reaches data-item attributes through dependencies
+Domain models (UTM_Performance, AAM_Performance): each KPI reaches data-item attributes through dependencies
 annotated with @KPIInputRole; the attributes carry @DataSource.
 The calculability rule is applied to what the query returns:
   C1 every input is NetworkShared or ProviderArchived
   C2 the principal input is NetworkShared or ProviderArchived, another input is InternallyHeld or NotAddressed
   C3 the principal input is InternallyHeld or NotAddressed
-Usage: e1_from_model.py <catalog dir> <focused dir> [json out]
+Usage: e1_from_model.py <models dir> [output dir]
 """
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -25,26 +23,6 @@ def rule(inputs):
     if principal[0] not in DEFINED:
         return "C3"
     return "C1" if all(c in DEFINED for _, c in inputs) else "C2"
-
-
-def catalog(path):
-    root = parse(open(path, encoding="utf-8").read())
-    rows = []
-    for node in root.walk():
-        m = re.match(r"calc def <'([A-Z]+-[A-Z]+-\d+)'>\s+(\w+)", node.header)
-        if not m:
-            continue
-        code, name = m.groups()
-        title = re.match(r"\S+ -- ([^.]+)\.", text_of(node)).group(1)
-        inputs = []
-        for a in node.find(r"^attribute input\d+ : KPIInput$"):
-            ds, rl = metadata(a, "DataSource"), metadata(a, "KPIInputRole")
-            inputs.append((text_of(a), ABBR[ds["sourceClass"]], ds["conopsRef"], rl["role"]))
-        rows.append({"code": code, "element": name, "name": title,
-                     "principal": text_of(node, "comment", "principalQuantity"),
-                     "inputs": inputs, "calc": rule([(r, c) for _, c, _, r in inputs]),
-                     "note": text_of(node, "comment", "calculabilityNote") or ""})
-    return rows
 
 
 def focused(path):
@@ -74,17 +52,42 @@ def focused(path):
     return {k: {"inputs": v, "calc": rule([(r, c) for _, c, _, r in v])} for k, v in found.items()}
 
 
+LATEX_CLASS = {"NS": "NS", "PA": "PA", "IH": "IH", "NA": "NA"}
+
+
+def tex(s):
+    return s.replace("_", r"\_").replace("§", r"\S").replace("&", r"\&")
+
+
 if __name__ == "__main__":
-    cat_dir, foc_dir = sys.argv[1], sys.argv[2]
-    utm, aam = catalog(os.path.join(cat_dir, "KPI_UTM.sysml")), catalog(os.path.join(cat_dir, "KPI_AAM.sysml"))
-    foc = {**focused(os.path.join(foc_dir, "UTM_Selected.sysml")), **focused(os.path.join(foc_dir, "AAM_Selected.sysml"))}
+    models, out = sys.argv[1], (sys.argv[2] if len(sys.argv) > 2 else None)
+    res = {**focused(os.path.join(models, "UTM_Performance.sysml")), **focused(os.path.join(models, "AAM_Performance.sysml"))}
     from collections import Counter
-    print("catalog", len(utm), len(aam), "inputs", sum(len(r["inputs"]) for r in utm + aam))
-    print("UTM", Counter(r["calc"] for r in utm), "AAM", Counter(r["calc"] for r in aam))
-    print("inputs by class", Counter(c for r in utm + aam for _, c, _, _ in r["inputs"]))
-    cat = {r["code"]: r["calc"] for r in utm + aam}
-    for k, v in foc.items():
-        print("focused", k, v["calc"], "catalog", cat[k], "OK" if v["calc"] == cat[k] else "MISMATCH",
-              [(a, c, r[0]) for a, c, _, r in v["inputs"]])
-    if len(sys.argv) > 3:
-        json.dump({"UTM": utm, "AAM": aam, "focused": foc}, open(sys.argv[3], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    for k, v in res.items():
+        print(k, v["calc"], [(a, c, r[0]) for a, c, _, r in v["inputs"]])
+    print("inputs by class", Counter(c for v in res.values() for _, c, _, _ in v["inputs"]))
+    if out:
+        os.makedirs(out, exist_ok=True)
+        json.dump(res, open(os.path.join(out, "E1_result.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        with open(os.path.join(out, "E1_inputs.csv"), "w", encoding="utf-8") as f:
+            f.write("kpi,class,input,role,source_class,conops_ref\n")
+            for k, v in res.items():
+                for a, c, ref, r in v["inputs"]:
+                    f.write(f'{k},{v["calc"]},{a},{r},{c},"{ref}"\n')
+        lines = [r"\begin{table}[!t]",
+                 r"\caption{Inputs of the four KPIs, their source in the concepts of operations, and the resulting calculability class, as returned by the query over the model. (P) marks the principal input; NS, network-shared; PA, provider-archived; IH, internally held; NA, not addressed.}",
+                 r"\label{tab:calculability}", r"\centering", r"\footnotesize", r"\renewcommand{\arraystretch}{1.08}",
+                 r"\setlength{\tabcolsep}{4pt}",
+                 r"\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{0.46\columnwidth}c>{\raggedright\arraybackslash}X@{}}",
+                 r"\toprule", r"\textbf{Data-item attribute} & \textbf{Source} & \textbf{ConOps reference} \\"]
+        for k in ["UTM-CAP-01", "UTM-PRED-01", "AAM-CAP-01", "AAM-PRED-01"]:
+            v = res[k]
+            lines.append(r"\midrule")
+            lines.append(r"\multicolumn{3}{@{}l}{\textit{" + k + ", class " + v["calc"] + r"}} \\")
+            ins = sorted(v["inputs"], key=lambda x: (x[3] != "Principal", x[0]))
+            for a, c, ref, r in ins:
+                it, at = a.split("::")
+                lines.append(r"\texttt{" + tex(it) + r"::\allowbreak " + tex(at) + "}" + (" (P)" if r == "Principal" else "")
+                             + " & " + c + " & " + (tex(ref) if ref and not ref.startswith("-") else "--") + r" \\")
+        lines += [r"\bottomrule", r"\end{tabularx}", r"\end{table}"]
+        open(os.path.join(out, "tab_calculability.tex"), "w", encoding="utf-8").write("\n".join(lines) + "\n")

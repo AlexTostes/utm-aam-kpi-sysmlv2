@@ -1,4 +1,4 @@
-"""Experiments E2-E5 of the article-2 proposal on synthetic data.
+"""Experiments E2-E5 on synthetic data.
 
 Usage: python run_experiments.py <output_dir> [replications]
 Writes results/*.csv and data/ (logs of one base-case run per domain). Figures: make_figures.py.

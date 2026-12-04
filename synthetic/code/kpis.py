@@ -1,4 +1,4 @@
-"""KPIs and supporting diagnostic metrics, following the calc defs in UTM_Selected and AAM_Selected."""
+"""KPIs and supporting diagnostic metrics, following the calc defs in UTM_Performance and AAM_Performance."""
 import numpy as np
 
 

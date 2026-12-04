@@ -1,0 +1,37 @@
+\begin{table}[!t]
+\caption{Inputs of the four KPIs, their source in the concepts of operations, and the resulting calculability class, as returned by the query over the model. (P) marks the principal input; NS, network-shared; PA, provider-archived; IH, internally held; NA, not addressed.}
+\label{tab:calculability}
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.08}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{0.46\columnwidth}c>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Data-item attribute} & \textbf{Source} & \textbf{ConOps reference} \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{UTM-CAP-01, class C2}} \\
+\texttt{OperationIntent::\allowbreak outcome} (P) & NS & UTM \S2.4.4, p. 18; \S3.2, p. 39 \\
+\texttt{OperationIntent::\allowbreak isValid} & IH & UTM \S2.4.4, p. 17; \S3.2, p. 37 \\
+\texttt{OperationIntent::\allowbreak plannedStart} & NS & UTM \S2.7.1, p. 23; \S3.2, p. 39 \\
+\texttt{OperationIntent::\allowbreak requestedStart} & IH & UTM \S3.2, p. 37 \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{UTM-PRED-01, class C1}} \\
+\texttt{OperationIntent::\allowbreak plannedStart} (P) & NS & UTM \S2.7.1, p. 23; \S3.2, p. 39 \\
+\texttt{OperationRecord::\allowbreak actualStart} & PA & UTM \S3.2, p. 39; \S2.7.2, p. 31 \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{AAM-CAP-01, class C2}} \\
+\texttt{TripRequest::\allowbreak outcome} (P) & NS & UAM \S4.3.4, p. 14 (items 3-4) \\
+\texttt{TripRequest::\allowbreak isValid} & IH & UAM \S4.3.2, p. 13; \S6.1.1, p. 25 \\
+\texttt{TripRequest::\allowbreak requestedDeparture} & IH & UAM \S4.3.2, p. 13; \S6.1.1, p. 25 \\
+\texttt{TripRequest::\allowbreak scheduledDeparture} & NS & UAM \S3.2, p. 8 \\
+\texttt{UAMAircraft::\allowbreak available} & NA & -- \\
+\texttt{UAMCorridor::\allowbreak open} & NS & UAM \S4.3.1, p. 12; \S4.4, p. 17 \\
+\texttt{Vertiport::\allowbreak chargerCount} & NA & -- \\
+\texttt{Vertiport::\allowbreak padCount} & NS & UAM \S4.3.7, p. 15 \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{AAM-PRED-01, class C1}} \\
+\texttt{FlightRecord::\allowbreak scheduledArrival} (P) & NS & UAM \S3.2, p. 8 \\
+\texttt{FlightRecord::\allowbreak actualArrival} & PA & UAM \S6.1.2, p. 25; \S4.3.4, p. 14 (item 8) \\
+\bottomrule
+\end{tabularx}
+\end{table}

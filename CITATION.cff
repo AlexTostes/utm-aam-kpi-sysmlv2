@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this material, please cite the paper below and the archived release of this repository."
-title: "UTM and AAM KPI candidates in SysML v2: model, calculability analysis and synthetic data"
+title: "Capacity and predictability KPIs for UTM and AAM in SysML v2: model, calculability analysis and synthetic data"
 type: software
 authors:
   - family-names: Tostes
@@ -14,13 +14,12 @@ authors:
     affiliation: "Instituto Tecnológico de Aeronáutica (ITA)"
 repository-code: "https://github.com/AlexTostes/utm-aam-kpi-sysmlv2"
 license: [MIT, CC-BY-4.0]
-version: "1.1.0"
-doi: "10.5281/zenodo.24506400"
-date-released: "2026-11-24"
+version: "2.0.0"
+date-released: "2026-12-03"
 keywords: [SysML v2, MBSE, UTM, AAM, UAM, key performance indicators, synthetic data]
 preferred-citation:
   type: article
-  title: "From Candidate KPIs to Computable Indicators: A SysML v2 Model of UTM and AAM Performance Anchored in the FAA Concepts of Operations"
+  title: "Computable Capacity and Predictability Indicators for UTM and AAM: A SysML v2 Model Anchored in the FAA Concepts of Operations"
   authors:
     - family-names: Tostes
       given-names: Alex Sandro Mendes

@@ -21,7 +21,7 @@ AAM_MEAS = MeasurementParameters(periodSeconds=3600, toleranceSeconds=5 * MIN, s
 
 
 @dataclass(frozen=True)
-class UTMScenario:                    # mirrors UTM_Selected::SyntheticScenario (+ operational levers)
+class UTMScenario:                    # mirrors UTM_Performance::SyntheticScenario (+ operational levers)
     demandPerHour: float = 120
     ussCount: int = 3
     constraintActive: bool = True
@@ -46,7 +46,7 @@ class UTMScenario:                    # mirrors UTM_Selected::SyntheticScenario 
 
 
 @dataclass(frozen=True)
-class AAMScenario:                    # mirrors AAM_Selected::SyntheticScenario (+ operational levers)
+class AAMScenario:                    # mirrors AAM_Performance::SyntheticScenario (+ operational levers)
     vertiportCount: int = 4
     padsPerVertiport: int = 2
     chargersPerVertiport: int = 4

@@ -86,7 +86,7 @@ footer code, .card code { font-family: var(--mono); font-size: 12px; }
 <header>
   <div>
     <h1>Painel de KPIs UTM e AAM</h1>
-    <p class="sub">Quatro KPIs candidatos de nível de sistema, calculados com dados sintéticos gerados a partir dos modelos focados em SysML&nbsp;v2 (<code>UTM_Selected</code>, <code>AAM_Selected</code>). Médias de 30 replicações por condição, com intervalos de confiança de 95%.</p>
+    <p class="sub">Quatro KPIs de nível de sistema, calculados com dados sintéticos gerados a partir dos modelos em SysML&nbsp;v2 (<code>UTM_Performance</code>, <code>AAM_Performance</code>). Médias de 30 replicações por condição, com intervalos de confiança de 95%.</p>
   </div>
   <div class="tabs" role="tablist" aria-label="Domínio">
     <button role="tab" id="tab-utm" aria-controls="utm" aria-selected="true">UTM</button>
@@ -99,7 +99,7 @@ footer code, .card code { font-family: var(--mono); font-size: 12px; }
 <section class="domain" id="aam" role="tabpanel" aria-labelledby="tab-aam"></section>
 
 <footer>
-  <div><b>Fontes.</b> <code>results/summary.csv</code> (todos os gráficos, exceto o painel de simulação) e os logs do cenário base <code>UTM_OperationIntent_base.csv</code>, <code>UTM_OperationRecord_base.csv</code>, <code>AAM_TripRequest_base.csv</code>, <code>AAM_FlightRecord_base.csv</code> (painel de simulação, uma rodada, seed 20261106), do pacote de dados sintéticos do artigo 2.</div>
+  <div><b>Fontes.</b> <code>results/summary.csv</code> (todos os gráficos, exceto o painel de simulação) e os logs do cenário base <code>UTM_OperationIntent_base.csv</code>, <code>UTM_OperationRecord_base.csv</code>, <code>AAM_TripRequest_base.csv</code>, <code>AAM_FlightRecord_base.csv</code> (painel de simulação, uma rodada, seed 20261106), do pacote de dados sintéticos do repositório.</div>
   <div><b>Definições.</b> Capacidade: demanda válida aceita (UTM) ou confirmada (AAM) dentro da janela de deslocamento Δ, sobre a demanda válida. Previsibilidade: operações concluídas cujo início (UTM) ou chegada (AAM) real fica a até τ do horário planejado ou programado. Classes de calculabilidade do experimento E1: C1, todas as entradas são compartilhadas ou arquivadas segundo os ConOps da FAA; C2, o denominador não é compartilhado.</div>
 </footer>
 </div>

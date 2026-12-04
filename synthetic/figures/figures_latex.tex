@@ -1,4 +1,4 @@
-% Figure environments for the synthetic-data experiments (article 2).
+% Figure environments for the synthetic-data experiments.
 % Preamble (once):
 %   \usepackage{pgfplots}
 %   \pgfplotsset{compat=1.17}
@@ -11,7 +11,7 @@
 \begin{figure}[!t]
 \centering
 \input{figures/fig_E2a_demand.tex}
-\caption{Sensitivity of the prioritized KPI candidates to demand under the synthetic base-case
+\caption{Sensitivity of the KPIs to demand under the synthetic base-case
 specification ($\tau = 60$\,s and $\Delta = 5$\,min for UTM; $\tau = 5$\,min and $\Delta = 10$\,min
 for AAM). Points are means of 30 replications; bars are 95\% confidence intervals. The dotted line marks
 the base case. Values characterize the synthetic model and do not constitute empirical validation.}
@@ -22,8 +22,8 @@ the base case. Values characterize the synthetic model and do not constitute emp
 \centering
 \input{figures/fig_E2b_tau_delta.tex}
 \caption{Sensitivity to the measurement specification. The same base-case logs are re-measured with each
-value of the tolerance $\tau$ (predictability candidates) and of the shift window $\Delta$ (capacity
-candidates); the dotted line marks the proposed value. Means of 30 replications with 95\% confidence
+value of the tolerance $\tau$ (predictability KPIs) and of the shift window $\Delta$ (capacity
+KPIs); the dotted line marks the proposed value. Means of 30 replications with 95\% confidence
 intervals. In the AAM base case, a tolerance of 10\,min or more drives AAM-PRED-01 towards saturation.}
 \label{fig:e2b}
 \end{figure}
@@ -41,7 +41,7 @@ confidence intervals on both axes.}
 \begin{figure}[!t]
 \centering
 \input{figures/fig_E5_federation.tex}
-\caption{Effect of federated information exchange on the UTM candidates in the base case (120 operational
+\caption{Effect of federated information exchange on the UTM KPIs in the base case (120 operational
 intents/h): (a) UTM-CAP-01, (b) UTM-PRED-01, and (c) undetected strategic conflicts per run, as a function
 of the probability that sharing an accepted operational intent with another USS fails. The dotted line
 marks a single USS. Means of 30 replications with 95\% confidence intervals.}

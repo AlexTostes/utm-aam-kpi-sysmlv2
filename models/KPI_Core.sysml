@@ -1,42 +1,18 @@
-// KPI_Common.sysml
-// Shared core: ICAO KPAs, classification metadata, system boundaries and common calculation patterns.
-// Generated from article 1 (as resubmitted) and the E1 source classification; maturity metadata records which definitions come from article 1 and which from article 2.
+// KPI_Core.sysml
+// Shared core: KPI metadata and data-source classification, the ICAO reference KPAs, the UTM and AAM
+// system boundaries, and the calculation patterns common to both domains.
 
 package KPI_Taxonomy {
-    doc /* Enumerations and metadata used to classify KPAs, performance objectives and KPI candidates (article 1: applicability, analytical status, measurement maturity, taxonomic fit). */
+    doc /* Enumerations and metadata used to identify KPIs and to classify the source of their inputs. */
     private import ScalarValues::*;
 
     enum def Domain { enum UTM; enum AAM; }
-    enum def Applicability { enum Applicable; enum ConditionallyApplicable; enum NotApplicable; }
-    enum def RetentionStatus { enum ProvisionallyRetained; enum ConditionallyRetained; }
-    enum def Operationalization {
-        doc /* Measurement maturity of the candidate, kept distinct from retention status (article 1).
-         * ConceptualFormulaInCompanionStudy: formula given in article 1; DefinedInCompanionStudy: operational
-         * definition given in article 1; RefinedInThisStudy: definition of article 1 with tolerance, shift window and
-         * period made explicit parameters in article 2; ProposedInThisStudy: operational definition first given in
-         * article 2; Pending: not yet operationalized. */
-        enum ConceptualFormulaInCompanionStudy;
-        enum DefinedInCompanionStudy;
-        enum RefinedInThisStudy;
-        enum ProposedInThisStudy;
-        enum Pending;
-    }
-    enum def TaxonomicFit { enum Direct; enum Provisional; enum Gap; }
 
-    metadata def KPAApplicability {
-        attribute domain : Domain;
-        attribute applicability : Applicability;
-    }
-    metadata def CandidateKPI {
+    metadata def KPIDefinition {
+        doc /* Identifies a calc def as a system-level KPI: its code, domain and measurement construct. */
         attribute code : String;
         attribute domain : Domain;
         attribute measurementConstruct : String;
-        attribute status : RetentionStatus;
-        attribute maturity : Operationalization;
-    }
-    metadata def DomainExtension {
-        doc /* Construct that extends the reference KPA taxonomy for the domain. */
-        attribute fit : TaxonomicFit;
     }
     metadata def SupportingDiagnosticMetric {
         doc /* Explains why a system-level KPI behaves as observed; not itself a system-level KPI. */
@@ -58,22 +34,19 @@ package KPI_Taxonomy {
         enum Principal;
         enum Supporting;
     }
-    attribute def KPIInput {
-        doc /* A quantity consumed by a KPI candidate, described in its doc and classified by @DataSource. */
-    }
     metadata def DataSource {
         doc /* Source class of a data element in the FAA concepts of operations, with the section and printed page. */
         attribute sourceClass : SourceClass;
         attribute conopsRef : String;
     }
     metadata def KPIInputRole {
-        doc /* Role of an input in a KPI; on a KPIInput attribute, or on a dependency from a KPI to a data-item attribute. */
+        doc /* Role of an input in a KPI, on the dependency from the KPI to a data-item attribute. */
         attribute role : InputRole;
     }
 }
 
 package ICAO_KPAs {
-    doc /* The eleven ICAO ATM reference KPAs (ICAO Doc 9854 and Doc 9883), used as the common performance reference structure. Performance Intents: article 1, Table 1. */
+    doc /* The eleven ICAO ATM reference Key Performance Areas (ICAO Doc 9854 and Doc 9883). */
 
     concern def AccessAndEquity { doc /* ICAO reference KPA: Access and Equity. */ }
     concern def Capacity { doc /* ICAO reference KPA: Capacity. */ }
@@ -89,7 +62,7 @@ package ICAO_KPAs {
 }
 
 package System_Boundaries {
-    doc /* Selected system boundaries (article 1, Sec. 2.4). */
+    doc /* System boundaries of the two domains. */
 
     part def UTMSystem {
         doc /* Based on the FAA UTM ConOps v2.0: traffic-management services, operational coordination,
@@ -97,15 +70,14 @@ package System_Boundaries {
          * unmanned operations. Intrinsic aircraft or propulsion characteristics are excluded. */
     }
     part def AAMSystem {
-        doc /* Based on the FAA UAM ConOps v2.0 and AAM Implementation Plan: an integrated mobility
-         * system of systems with aircraft operations, traffic-management interactions, vertiports,
-         * supporting infrastructure, energy, digital services, ground access, users and affected
-         * communities. UAM is treated as the urban subset of AAM. */
+        doc /* Based on the FAA UAM ConOps v2.0: aircraft operations, traffic-management interactions,
+         * vertiports, supporting infrastructure and digital services. UAM is treated as the urban
+         * subset of AAM. */
     }
 }
 
 package KPI_Patterns {
-    doc /* Common calculation patterns shared by UTM and AAM candidates (article 2): the accommodation and temporal-conformance formulas behind the operational definitions of article 1, written once for both domains. */
+    doc /* Calculation patterns shared by the UTM and AAM KPIs, written once for both domains. */
     private import ScalarValues::*;
 
     abstract calc def AccommodationRate {

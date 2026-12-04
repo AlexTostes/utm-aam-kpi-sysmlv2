@@ -1,6 +1,6 @@
-"""Figures for experiments E2-E5 as TikZ/pgfplots sources, in the graphic style of article 1.
+"""Figures for experiments E2-E5 as TikZ/pgfplots sources, in a black-and-white style for the IEEE Access template.
 
-Style (article 1): black strokes at 0.6 pt, \\footnotesize text, no colour or fills, \\columnwidth figures.
+Style: black strokes at 0.6 pt, \\footnotesize text, no colour or fills, \\columnwidth figures.
 Series are told apart by marker and dash pattern, never by colour. Error bars are 95% CIs.
 
 For each figure this script writes
@@ -24,7 +24,7 @@ KPI = {("UTM", "CAP"): "UTM-CAP-01", ("UTM", "PRED"): "UTM-PRED-01",
        ("AAM", "CAP"): "AAM-CAP-01", ("AAM", "PRED"): "AAM-PRED-01"}
 
 PREAMBLE = r"""% Requires: \usepackage{pgfplots} \pgfplotsset{compat=1.17} \usepgfplotslibrary{groupplots}
-% Style follows the article-1 figures: black, 0.6 pt strokes, \footnotesize, no colour.
+% Style: black, 0.6 pt strokes, \footnotesize, no colour.
 """
 STYLE = r"""\pgfplotsset{
   a2/.style={width=\linewidth, height=4.2cm, font=\footnotesize, line width=0.6pt,

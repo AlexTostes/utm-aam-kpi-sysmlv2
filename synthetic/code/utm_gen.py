@@ -1,6 +1,6 @@
 """Synthetic data generator for UTM.
 
-Produces two tables with the fields of UTM_Selected:
+Produces two tables with the fields of UTM_Performance:
   intents  -> item def OperationalIntent (intentId, isValid, outcome, requestedStart, plannedStart, plannedEnd)
   records  -> item def OperationRecord   (intentId, actualStart, actualEnd)
 plus auxiliary columns (uss, cells, hiddenConflict) used by the diagnostics and by E5.

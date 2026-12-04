@@ -1,6 +1,6 @@
 """Synthetic data generator for UAM (the urban subset of AAM).
 
-Produces two tables with the fields of AAM_Selected:
+Produces two tables with the fields of AAM_Performance:
   requests -> item def TripRequest  (requestId, isValid, outcome, requestedDeparture)
   flights  -> item def FlightRecord (requestId, scheduledDeparture, scheduledArrival, actualDeparture, actualArrival)
 plus auxiliary columns (origin, destination, aircraft, scheduledDeparture on requests, mainCause).

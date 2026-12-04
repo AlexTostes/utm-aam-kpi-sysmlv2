@@ -1,9 +1,8 @@
-package UTM_Selected {
-    doc /* Focused model for the two UTM KPIs prioritized for synthetic data in article 2:
-     * UTM-CAP-01 (Demand Accommodation Rate) and UTM-PRED-01 (Operation-Time Predictability Rate).
-     * Anchored in the FAA UTM ConOps v2.0. Only the elements needed to compute the two KPIs are
-     * modeled (minimum-sufficiency criterion). UTM-CAP-01 refines the operational definition of article 1;
-     * UTM-PRED-01 is first operationalized here. Tolerance, shift window and period are explicit parameters. */
+package UTM_Performance {
+    doc /* UTM performance model: the Capacity and Predictability KPIs UTM-CAP-01 (Demand Accommodation
+     * Rate) and UTM-PRED-01 (Operation-Time Predictability Rate), derived from the ICAO Capacity and
+     * Predictability KPAs and anchored in the FAA UTM ConOps v2.0. Only the elements needed to compute the
+     * two KPIs are modeled. Tolerance, shift window and period are explicit parameters. */
     private import ScalarValues::*;
     private import ICAO_KPAs::*;
     private import KPI_Taxonomy::*;
@@ -32,7 +31,7 @@ package UTM_Selected {
          * UTM participants; also the access point for post-hoc archived data (UTM ConOps Sec. 2.3.2, p. 12). */
     }
     part def UTMEnvironment :> UTMSystem {
-        doc /* Instance of the selected UTM boundary used for the synthetic study. */
+        doc /* Instance of the UTM boundary used for the synthetic study. */
         part operators : Operator[1..*];
         part ussProviders : USS[2..*];
         part network : USSNetwork[1];
@@ -72,7 +71,7 @@ package UTM_Selected {
         attribute actualEnd : Real;
     }
 
-    // ---------- Measurement parameters (open decisions, section 3.4 of the proposal) ----------
+    // ---------- Measurement parameters ----------
 
     attribute def MeasurementParameters {
         doc /* periodSeconds = aggregation period T; toleranceSeconds = tau for UTM-PRED-01;
@@ -82,45 +81,38 @@ package UTM_Selected {
         attribute shiftWindowSeconds : Real;
     }
 
-    // ---------- Performance Objectives (article 1, Table 3) ----------
+    // ---------- Performance Objectives (ICAO Capacity and Predictability KPAs) ----------
 
     requirement def PO_Capacity {
         doc /* Accommodate valid operational demand within the available UTM operational environment. */
-        @KPAApplicability { domain = Domain::UTM; applicability = Applicability::Applicable; }
         subject env : UTMEnvironment;
         frame concern kpa : Capacity;
     }
     requirement def PO_Predictability {
         doc /* Provide predictable operational outcomes with respect to planned timing. */
-        @KPAApplicability { domain = Domain::UTM; applicability = Applicability::Applicable; }
         subject env : UTMEnvironment;
         frame concern kpa : Predictability;
     }
 
-    // ---------- KPI candidates ----------
+    // ---------- KPIs ----------
 
     calc def <'UTM-CAP-01'> DemandAccommodationRate :> AccommodationRate {
         doc /* accommodated = valid intents accepted by the USS (outcome Accepted, or Withdrawn after
          * acceptance) with plannedStart - requestedStart no greater than Delta; validDemand = valid
-         * intents submitted in the period. Refines the operational definition of article 1 (accommodated
-         * valid operation intents / valid submitted operation intents) with the shift window Delta. */
-        @CandidateKPI {
+         * intents submitted in the period. */
+        @KPIDefinition {
             code = "UTM-CAP-01";
             domain = Domain::UTM;
             measurementConstruct = "Demand Accommodation";
-            status = RetentionStatus::ProvisionallyRetained;
-            maturity = Operationalization::RefinedInThisStudy;
         }
     }
     calc def <'UTM-PRED-01'> OperationTimePredictabilityRate :> TemporalConformanceRate {
         doc /* withinTolerance = completed operations with |actualStart - plannedStart| no greater than tau;
-         * completed = operations with an archived record in the period. First operationalized in article 2. */
-        @CandidateKPI {
+         * completed = operations with an archived record in the period. */
+        @KPIDefinition {
             code = "UTM-PRED-01";
             domain = Domain::UTM;
             measurementConstruct = "Temporal Predictability";
-            status = RetentionStatus::ProvisionallyRetained;
-            maturity = Operationalization::ProposedInThisStudy;
         }
     }
 
@@ -179,7 +171,7 @@ package UTM_Selected {
     // ---------- Synthetic study ----------
 
     part def SyntheticScenario {
-        doc /* Configuration of one synthetic run (experiments E2 to E4 of the proposal). */
+        doc /* Configuration of one synthetic run (experiments E2 to E5). */
         attribute demandPerHour : Real;
         attribute ussCount : Natural;
         attribute constraintActive : Boolean;

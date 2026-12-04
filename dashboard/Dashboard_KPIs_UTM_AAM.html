@@ -86,7 +86,7 @@ footer code, .card code { font-family: var(--mono); font-size: 12px; }
 <header>
   <div>
     <h1>UTM and AAM KPI Dashboard</h1>
-    <p class="sub">Four system-level KPI candidates computed from synthetic data generated from the SysML&nbsp;v2 focused models (<code>UTM_Selected</code>, <code>AAM_Selected</code>). Means of 30 replications per condition with 95% confidence intervals.</p>
+    <p class="sub">Four system-level KPIs computed from synthetic data generated from the SysML&nbsp;v2 models (<code>UTM_Performance</code>, <code>AAM_Performance</code>). Means of 30 replications per condition with 95% confidence intervals.</p>
   </div>
   <div class="tabs" role="tablist" aria-label="Domain">
     <button role="tab" id="tab-utm" aria-controls="utm" aria-selected="true">UTM</button>
@@ -99,7 +99,7 @@ footer code, .card code { font-family: var(--mono); font-size: 12px; }
 <section class="domain" id="aam" role="tabpanel" aria-labelledby="tab-aam"></section>
 
 <footer>
-  <div><b>Sources.</b> <code>results/summary.csv</code> (all charts except the what-if panel) and the base-case logs <code>UTM_OperationIntent_base.csv</code>, <code>UTM_OperationRecord_base.csv</code>, <code>AAM_TripRequest_base.csv</code>, <code>AAM_FlightRecord_base.csv</code> (what-if panel, one run, seed 20261106), from the article-2 synthetic-data package.</div>
+  <div><b>Sources.</b> <code>results/summary.csv</code> (all charts except the what-if panel) and the base-case logs <code>UTM_OperationIntent_base.csv</code>, <code>UTM_OperationRecord_base.csv</code>, <code>AAM_TripRequest_base.csv</code>, <code>AAM_FlightRecord_base.csv</code> (what-if panel, one run, seed 20261106), from the synthetic-data package of the repository.</div>
   <div><b>Definitions.</b> Capacity: accepted (UTM) or confirmed (AAM) valid demand within the shift window Δ over valid demand. Predictability: completed operations whose actual start (UTM) or arrival (AAM) is within τ of the planned or scheduled time. Calculability classes from experiment E1: C1 every input is defined in the FAA ConOps; C2 the denominator is not shared.</div>
 </footer>
 </div>

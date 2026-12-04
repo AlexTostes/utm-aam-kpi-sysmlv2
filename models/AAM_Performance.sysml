@@ -1,10 +1,9 @@
-package AAM_Selected {
-    doc /* Focused model for the two AAM KPIs prioritized for synthetic data in article 2:
-     * AAM-CAP-01 (Integrated Demand Accommodation Rate) and AAM-PRED-01 (Operational Punctuality).
-     * Evaluated within the scope of the FAA UAM ConOps v2.0 (UAM as the urban subset of AAM).
-     * Only the elements needed to compute the two KPIs are modeled (minimum-sufficiency criterion).
-     * Both candidates refine the operational definitions of article 1 (accommodated valid requests / valid
-     * requests; arrivals within tau = 5 min of the planned time) with explicit parameters. */
+package AAM_Performance {
+    doc /* AAM performance model: the Capacity and Predictability KPIs AAM-CAP-01 (Integrated Demand
+     * Accommodation Rate) and AAM-PRED-01 (Operational Punctuality), derived from the ICAO Capacity and
+     * Predictability KPAs and evaluated within the scope of the FAA UAM ConOps v2.0 (UAM as the urban
+     * subset of AAM). Only the elements needed to compute the two KPIs are modeled. Tolerance, shift
+     * window and period are explicit parameters. */
     private import ScalarValues::*;
     private import ICAO_KPAs::*;
     private import KPI_Taxonomy::*;
@@ -48,7 +47,7 @@ package AAM_Selected {
         attribute open : Boolean { @DataSource { sourceClass = SourceClass::NetworkShared; conopsRef = "UAM §4.3.1, p. 12; §4.4, p. 17"; } }
     }
     part def AAMNetwork :> AAMSystem {
-        doc /* Instance of the selected AAM boundary used for the synthetic study. */
+        doc /* Instance of the AAM boundary used for the synthetic study. */
         part operators : UAMOperator[1..*];
         part psuProviders : PSU[1..*];
         part network : FederatedServiceNetwork[1];
@@ -94,7 +93,7 @@ package AAM_Selected {
         attribute actualArrival : Real { @DataSource { sourceClass = SourceClass::ProviderArchived; conopsRef = "UAM §6.1.2, p. 25; §4.3.4, p. 14 (item 8)"; } }
     }
 
-    // ---------- Measurement parameters (open decisions, section 3.4 of the proposal) ----------
+    // ---------- Measurement parameters ----------
 
     attribute def MeasurementParameters {
         doc /* periodSeconds = aggregation period T; toleranceSeconds = tau for AAM-PRED-01, applied to
@@ -104,49 +103,42 @@ package AAM_Selected {
         attribute shiftWindowSeconds : Real;
     }
 
-    // ---------- Performance Objectives (article 1, Table 4) ----------
+    // ---------- Performance Objectives (ICAO Capacity and Predictability KPAs) ----------
 
     requirement def PO_Capacity {
         doc /* Accommodate transportation demand within the integrated AAM operational system. */
-        @KPAApplicability { domain = Domain::AAM; applicability = Applicability::Applicable; }
         subject net : AAMNetwork;
         frame concern kpa : Capacity;
     }
     requirement def PO_Predictability {
         doc /* Provide predictable operational outcomes with respect to planned timing. */
-        @KPAApplicability { domain = Domain::AAM; applicability = Applicability::Applicable; }
         subject net : AAMNetwork;
         frame concern kpa : Predictability;
     }
 
-    // ---------- KPI candidates ----------
+    // ---------- KPIs ----------
 
     calc def <'AAM-CAP-01'> IntegratedDemandAccommodationRate :> AccommodationRate {
         doc /* accommodated = valid requests with outcome Confirmed (pad, charge, aircraft and corridor all
          * available) and scheduledDeparture - requestedDeparture no greater than Delta; validDemand =
-         * valid requests in the period. Refines the operational definition of article 1 with Delta. */
-        @CandidateKPI {
+         * valid requests in the period. */
+        @KPIDefinition {
             code = "AAM-CAP-01";
             domain = Domain::AAM;
             measurementConstruct = "Integrated Demand Accommodation";
-            status = RetentionStatus::ProvisionallyRetained;
-            maturity = Operationalization::RefinedInThisStudy;
         }
     }
     calc def <'AAM-PRED-01'> OperationalPunctuality :> TemporalConformanceRate {
         doc /* withinTolerance = completed flights with |actualArrival - scheduledArrival| no greater
-         * than tau; completed = flights with a record in the period. Operational definition of article 1
-         * (tau = 5 min) with tau and the period as explicit parameters. */
-        @CandidateKPI {
+         * than tau; completed = flights with a record in the period. */
+        @KPIDefinition {
             code = "AAM-PRED-01";
             domain = Domain::AAM;
             measurementConstruct = "Temporal Predictability";
-            status = RetentionStatus::ProvisionallyRetained;
-            maturity = Operationalization::RefinedInThisStudy;
         }
     }
 
-    // ---------- Supporting diagnostic metrics (article 1) ----------
+    // ---------- Supporting diagnostic metrics ----------
 
     calc def VertiportThroughput { doc /* Diagnostic of AAM-CAP-01. */ @SupportingDiagnosticMetric; return metricValue : Real; }
     calc def PadUtilization { doc /* Diagnostic of AAM-CAP-01. */ @SupportingDiagnosticMetric; return metricValue : Real; }
@@ -154,14 +146,14 @@ package AAM_Selected {
     calc def AirspaceConstraints { doc /* Diagnostic of AAM-CAP-01. */ @SupportingDiagnosticMetric; return metricValue : Real; }
     calc def FleetAvailability { doc /* Diagnostic of AAM-CAP-01. */ @SupportingDiagnosticMetric; return metricValue : Real; }
     calc def MeanOperationalDelay {
-        doc /* Mean of actualArrival - scheduledArrival over completed flights. Formerly candidate AAM-EFF-02;
-         * a diagnostic of AAM-EFF-01 and AAM-PRED-01 after the redundancy screen of article 1. */
+        doc /* Mean of actualArrival - scheduledArrival over completed flights, in seconds. Diagnostic of
+         * AAM-PRED-01. */
         @SupportingDiagnosticMetric;
         return metricValue : Real;
     }
     calc def DelayByCause {
         doc /* Share of late arrivals per cause (charging wait, pad occupancy, corridor restriction).
-         * Diagnostic of AAM-PRED-01, proposed in article 2. */
+         * Diagnostic of AAM-PRED-01. */
         @SupportingDiagnosticMetric;
         return metricValue : Real;
     }
@@ -211,7 +203,7 @@ package AAM_Selected {
     // ---------- Synthetic study ----------
 
     part def SyntheticScenario {
-        doc /* Configuration of one synthetic run (experiments E2 to E4 of the proposal). */
+        doc /* Configuration of one synthetic run (experiments E2 to E5). */
         attribute vertiportCount : Natural;
         attribute padsPerVertiport : Natural;
         attribute chargersPerVertiport : Natural;

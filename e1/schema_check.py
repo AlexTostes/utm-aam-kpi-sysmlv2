@@ -1,8 +1,8 @@
-"""Conformance between the SysML v2 focused models and the synthetic-data code.
+"""Conformance between the SysML v2 domain models and the synthetic-data code.
 
 (1) every data-item attribute a KPI depends on in the model is a column of the generated log;
 (2) every log column the KPI code reads is an attribute the KPI depends on in the model.
-Usage: schema_check.py <focused dir> <kpis.py> <data dir>
+Usage: schema_check.py <models dir> <kpis.py> <data dir>
 """
 import csv, inspect, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -16,7 +16,7 @@ cols = {k: next(csv.reader(open(os.path.join(data, v)))) for k, v in LOGS.items(
 src = open(kpis_py).read()
 fsrc = {code: re.search(rf"def {f}\(.*?(?=\ndef |\Z)", src, re.S).group(0) for code, f in FUNCS.items()}
 ok = True
-for fn in ("UTM_Selected.sysml", "AAM_Selected.sysml"):
+for fn in ("UTM_Performance.sysml", "AAM_Performance.sysml"):
     pkg = parse(open(os.path.join(foc, fn), encoding="utf-8").read()).children[0]
     kpis = {m.group(2): m.group(1) for d in pkg.children if (m := re.match(r"calc def <'([^']+)'>\s+(\w+)", d.header))}
     deps = {}

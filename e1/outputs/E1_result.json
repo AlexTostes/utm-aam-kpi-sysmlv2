@@ -1,0 +1,118 @@
+{
+ "UTM-CAP-01": {
+  "inputs": [
+   [
+    "OperationIntent::isValid",
+    "IH",
+    "UTM §2.4.4, p. 17; §3.2, p. 37",
+    "Supporting"
+   ],
+   [
+    "OperationIntent::outcome",
+    "NS",
+    "UTM §2.4.4, p. 18; §3.2, p. 39",
+    "Principal"
+   ],
+   [
+    "OperationIntent::requestedStart",
+    "IH",
+    "UTM §3.2, p. 37",
+    "Supporting"
+   ],
+   [
+    "OperationIntent::plannedStart",
+    "NS",
+    "UTM §2.7.1, p. 23; §3.2, p. 39",
+    "Supporting"
+   ]
+  ],
+  "calc": "C2"
+ },
+ "UTM-PRED-01": {
+  "inputs": [
+   [
+    "OperationIntent::plannedStart",
+    "NS",
+    "UTM §2.7.1, p. 23; §3.2, p. 39",
+    "Principal"
+   ],
+   [
+    "OperationRecord::actualStart",
+    "PA",
+    "UTM §3.2, p. 39; §2.7.2, p. 31",
+    "Supporting"
+   ]
+  ],
+  "calc": "C1"
+ },
+ "AAM-CAP-01": {
+  "inputs": [
+   [
+    "TripRequest::isValid",
+    "IH",
+    "UAM §4.3.2, p. 13; §6.1.1, p. 25",
+    "Supporting"
+   ],
+   [
+    "TripRequest::outcome",
+    "NS",
+    "UAM §4.3.4, p. 14 (items 3-4)",
+    "Principal"
+   ],
+   [
+    "TripRequest::requestedDeparture",
+    "IH",
+    "UAM §4.3.2, p. 13; §6.1.1, p. 25",
+    "Supporting"
+   ],
+   [
+    "TripRequest::scheduledDeparture",
+    "NS",
+    "UAM §3.2, p. 8",
+    "Supporting"
+   ],
+   [
+    "Vertiport::padCount",
+    "NS",
+    "UAM §4.3.7, p. 15",
+    "Supporting"
+   ],
+   [
+    "Vertiport::chargerCount",
+    "NA",
+    "- (not addressed)",
+    "Supporting"
+   ],
+   [
+    "UAMAircraft::available",
+    "NA",
+    "- (not addressed)",
+    "Supporting"
+   ],
+   [
+    "UAMCorridor::open",
+    "NS",
+    "UAM §4.3.1, p. 12; §4.4, p. 17",
+    "Supporting"
+   ]
+  ],
+  "calc": "C2"
+ },
+ "AAM-PRED-01": {
+  "inputs": [
+   [
+    "FlightRecord::scheduledArrival",
+    "NS",
+    "UAM §3.2, p. 8",
+    "Principal"
+   ],
+   [
+    "FlightRecord::actualArrival",
+    "PA",
+    "UAM §6.1.2, p. 25; §4.3.4, p. 14 (item 8)",
+    "Supporting"
+   ]
+  ],
+  "calc": "C1"
+ }
+}
